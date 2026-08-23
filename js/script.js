@@ -2,16 +2,10 @@ const menuBtn = document.getElementById("menuBtn");
 const navMenu = document.getElementById("navMenu");
 const navLinks = document.querySelectorAll(".nav-links a");
 
-// function openMenu(){
-//   menuBtn.classList.add("active");
-//   navMenu.classList.add("active");
-//   menuBtn.setAttribute("aria-expanded", "true");
-//   document.body.style.overflow = " hidden";
-// }
 function openMenu(){
   menuBtn.classList.add("active");
   navMenu.classList.add("active");
-  navLinks.setAttribute("aria-expanded", "true");
+  menuBtn.setAttribute("aria-expanded", "true");
   document.body.style.overflow = "hidden";
 }
 

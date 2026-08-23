@@ -70,7 +70,7 @@
 }
 html{
     scroll-behavior: smooth;
-    scroll-padding:10px;
+    scroll-padding:20px;
 }
 body{
     background:var(--background);
@@ -456,6 +456,57 @@ svg {
 .about-img img{
     object-fit: cover;
 }
+/* ====================== services =================== */
+.services{
+    padding: 5rem 0;
+    background: var(--surface-2);
+}
+.serv-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fill , minmax(250px ,1fr));
+    gap: 2rem;
+}
+.serv-card{
+    position: relative;
+    background: var(--background);
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+    transition: var(--transition);
+}
+.serv-card:hover{
+    transform: translateY(-8px);
+}
+.serv-icon{
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+    transition: var(--transition);
+}
+.serv-card:hover .serv-icon{
+    background: var(--primary-hover);
+    color: var(--background);
+}
+.serv-card strong{
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 700;
+    font-family: var(--font-2);
+    margin-bottom: 1rem;
+}
+.serv-card p{
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+/*  */
+
 @media (max-width:768px){
     .menu-btn{
         display: block;
