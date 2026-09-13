@@ -230,8 +230,29 @@ ul{
     font-size: clamp(2rem , 6vw ,4rem);
     font-weight: 800;
     font-family: var(--font-1);
-    margin: .5rem 0;
+    margin: 2rem 0 1rem;
     color: var(--primary);
+}
+.hero-titel span{
+    display:inline-block;
+    text-shadow: 
+    0 0 10px rgba(56 , 189 , 248 , 0.5) ,
+    0 0 25px rgba(56 , 189 , 248 , 0.25) ;
+    animation: title 1.4s ease-in-out infinite;
+}
+.hero-titel span:nth-child(1){
+    animation-delay: 1s;
+}
+.hero-titel span:nth-child(2) {
+    animation-delay: 2s;
+}
+@keyframes title{
+    0% , 100%{
+        transform: translateY(0);
+    }
+    50%{
+        transform: translateY(-15px);
+    }
 }
 .hero-desc{
     font-size: 1.4rem;
@@ -307,15 +328,13 @@ ul{
 }
 .hero-image {
     width: 460px;
-    height: 400px;
     overflow: hidden;
     border-radius: 24px;
     box-shadow: var(--shadow-lg);
-
 }
 .hero-image img {
     width: 100%;
-    height: 100%;
+    height: auto;
     object-fit: cover;
     border-radius: 24px;
     border: 1px solid #fff;
@@ -354,6 +373,7 @@ ul{
     gap: 2rem;
 }
 .skill-card{
+    position: relative;
     padding: 1.6rem;
     min-height: 130px;
     border: 1px solid var(--border);
@@ -362,10 +382,43 @@ ul{
     box-shadow: var(--radius-sm);
     text-align: center;
     transition: var(--transition);
-
+    overflow: hidden;
+    ::after{
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100%;
+        height: 9px;
+        background: #22C55E;
+        border-radius: 20px;
+        display: none;
+        transition: var(--transition);
+    }
+    &:nth-child(1) ::after{
+        background: #e01b1b;
+    }
+    &:nth-child(2) ::after {
+        background: #4338CA;
+    }
+    &:nth-child(3) ::after{
+        background: #e4e00f;
+    }
+    &:nth-child(4) ::after{
+        background: linear-gradient(45deg , #0F172A , #e01b1b);
+    }
+    &:nth-child(5) ::after{
+        background: #ce5e14;
+    }
+    &:nth-child(6) ::after{
+        background: #000;
+    }
     &:hover{
             box-shadow: var(--shadow-lg);
         }
+    &:hover ::after{
+        display: block;
+    }
     & h4{
         font-weight: 800;
         margin-bottom: .8rem;
@@ -477,7 +530,7 @@ svg {
 }
 .serv-card:hover{
     transform: translateY(-8px);
-}
+} 
 .serv-icon{
     width: 60px;
     height: 60px;
@@ -505,6 +558,7 @@ svg {
     color: var(--text-secondary);
     line-height: 1.5;
 }
+/* ============================ */
 /*  */
 
 @media (max-width:768px){
